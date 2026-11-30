@@ -7,7 +7,8 @@ AUTHOR="kenielf"
 : "${KSCFG_DIR:=${HOME}/.local/share/kenielf/shell}"
 : "${KSCFG_DEBUG:=0}"
 : "${KSCFG_BINDINGS:=1}"
-export KSCFG_DIR KSCFG_DEBUG KSCFG_BINDINGS
+: "${KSCFG_SHELL_OPTIONS:=1}"
+export KSCFG_DIR KSCFG_DEBUG KSCFG_BINDINGS KSCFG_SHELL_OPTIONS
 
 # Exit Codes
 export _KSCFG_SUCCESS=0
@@ -220,12 +221,6 @@ kscfg() {
                 _kscfg_dependency_print
             fi
             _kscfg_dependency_check
-
-            # Shell specific options, prompt and bindings
-            if [ -f "${_KSCFG_MODULE_DIR}/rc/${_KSCFG_SHELL}.sh" ]; then
-                # shellcheck source=/dev/null
-                . "${_KSCFG_MODULE_DIR}/rc/${_KSCFG_SHELL}.sh"
-            fi
             _kscfg_autostart_run
             export _KSCFG_LOADED=1
             ;;

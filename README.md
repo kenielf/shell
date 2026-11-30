@@ -34,8 +34,10 @@ export KSCFG_DIR="${HOME}/.local/share/kenielf/shell"
 . "${KSCFG_DIR}/config/init" && kscfg setup "extra/*"
 ```
 > [!NOTE]
-> `KSCFG_DEBUG=1` enables debug messages and `KSCFG_BINDINGS=0` disables
-> keybindings; export them before sourcing `config/init`.
+> `KSCFG_DEBUG=1` enables debug messages, `KSCFG_BINDINGS=0` disables
+> keybindings and `KSCFG_SHELL_OPTIONS=0` disables the shell options set in
+> `core/history` (`histappend`, `checkwinsize`, no bell, no C-s freezing);
+> export them before sourcing `config/init`.
 
 ## License
 This project is [MIT licensed](/LICENSE) and forking is **strongly** encouraged.
