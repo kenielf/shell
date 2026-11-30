@@ -4,7 +4,8 @@ _kscfg_dependency_add "fzf"
 ## This must be a pipe separated list :D
 JOB_BLACKLIST="zoxide"
 
-## Get the amount of jobs as a number (to be used in prompts)
+## Get the amount of jobs as " (N)", or nothing (to be used in prompts)
+## Also sets _JOBS_COUNT, so prompts can call it without a subshell
 _jobs_parse_numbers() {
     _jobs=0
     while IFS= read -r _job; do
@@ -19,11 +20,11 @@ _jobs_parse_numbers() {
     done <<EOF
 $(jobs)
 EOF
+    _JOBS_COUNT=""
     if [ "${_jobs}" -ge 1 ]; then
-        echo " (${_jobs})"
-    else
-        echo ""
+        _JOBS_COUNT=" (${_jobs})"
     fi
+    printf -- "%s\n" "${_JOBS_COUNT}"
 }
 
 ## Move process to foreground interactively using fzf

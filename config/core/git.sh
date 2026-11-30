@@ -5,14 +5,24 @@ GIT_FETCH_TIMESTAMP_FILE="git-fetch.timestamp"  # Inside the common git dir
 GIT_FETCH_TIMEOUT=300  # 5 Minute
 GIT_EXTENSION_FILE="${HOME}/.config/git-extras.config"
 
-## Show the current git branch or nothing
+## Show the current git branch (short hash when detached) or nothing
+## Also sets _GIT_BRANCH, so prompts can call it without a subshell
 _git_parse_branch() {
-    _g_head="$(git symbolic-ref --short -q HEAD 2>/dev/null)" ||
-        _g_head="$(git rev-parse --short HEAD 2>/dev/null)" || return 0
-    printf -- "  (%s)\n" "${_g_head}"
+    _GIT_BRANCH=""
+    _g_head="$(git symbolic-ref --short -q HEAD 2>/dev/null)"
+    case "${?}" in
+        0) ;;
+        1) _g_head="$(git rev-parse --short HEAD 2>/dev/null)" ;;  # Detached
+        *) return 0 ;;  # Not a repository
+    esac
+    _GIT_BRANCH="  (${_g_head})"
+    printf -- "%s\n" "${_GIT_BRANCH}"
 }
 
+## Show "name (email)" at the top of a repository or worktree
+## Also sets _GIT_NAME, so prompts can call it without a subshell
 _git_parse_name() {
+    _GIT_NAME=""
     if [ -e "./.git" ]; then
         # One git call for both; later scopes override earlier ones
         name=""; email=""
@@ -25,7 +35,8 @@ _git_parse_name() {
 $(git config --get-regexp '^user\.(name|email)$' 2>/dev/null)
 EOF
         if [ -n "${name}" ] && [ -n "${email}" ]; then
-            printf -- "%s (%s)\n" "${name}" "${email}"
+            _GIT_NAME="${name} (${email})"
+            printf -- "%s\n" "${_GIT_NAME}"
         fi
     fi
 }
