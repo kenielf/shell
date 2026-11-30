@@ -26,17 +26,16 @@ strongly recommended) and following these rules:
     > **will** break the configuration.
 
 ## Installation
-Clone the repository and run the bootstrap command:
+Add this to your `~/.bashrc` (it clones the repository on first run):
 ```bash
-git clone https://github.com/kenielf/shell
-cd shell
-./bootstrap.sh
-source ~/.bashrc
-
+[[ $- != *i* ]] && return
+export KSCFG_DIR="${HOME}/.local/share/kenielf/shell"
+[ -d "${KSCFG_DIR}" ] || git clone -q --depth 1 -b bootstrap https://github.com/kenielf/shell "${KSCFG_DIR}"
+. "${KSCFG_DIR}/config/init" && kscfg setup "extra/*"
 ```
 > [!NOTE]
-> You can clone the repository to wherever you'd like, but when installed it
-> will symlink itself to ~/.config/shell
+> `KSCFG_DEBUG=1` enables debug messages and `KSCFG_BINDINGS=0` disables
+> keybindings; export them before sourcing `config/init`.
 
 ## License
 This project is [MIT licensed](/LICENSE) and forking is **strongly** encouraged.

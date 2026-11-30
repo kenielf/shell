@@ -3,6 +3,12 @@
 # Author
 AUTHOR="kenielf"
 
+# User Settings
+: "${KSCFG_DIR:=${HOME}/.local/share/kenielf/shell}"
+: "${KSCFG_DEBUG:=0}"
+: "${KSCFG_BINDINGS:=1}"
+export KSCFG_DIR KSCFG_DEBUG KSCFG_BINDINGS
+
 # Exit Codes
 export _KSCFG_SUCCESS=0
 export _KSCFG_ERROR=1
@@ -76,7 +82,7 @@ _msg() {
 
 ## Log level aliases
 ## <level> <message:str>
-alias   _debug="[ \"\${KSCFG_DEBUG=1}\" = 1 ] && _msg '\x1b[35m[DEBUG]\x1b[00m'"
+alias   _debug="[ \"\${KSCFG_DEBUG}\" = 1 ] && _msg '\x1b[35m[DEBUG]\x1b[00m'"
 alias    _info="_msg '\x1b[34m[INFO]\x1b[00m'"
 alias    _warn="_msg '\x1b[33m[WARN]\x1b[00m'"
 alias _success="_msg '\x1b[32m[SUCCESS]\x1b[00m'"
@@ -127,7 +133,7 @@ _kscfg_help() {
     printf "  %s\t%s\t%b\n" "-h" "help" "Shows command usage."
     printf "  %s\t%s\t%b\n" "-l" "list" "Lists currently enabled modules."
     printf "  %s\t%s\t%b\n" "-r" "reload" "Reloads the current configuration"
-    printf "  %s\t%s\t%b\n" "-s" "setup" "Runs the initial setup (should only be executed once)."
+    printf "  %s\t%s\t%b\n" "-s" "setup" "Enables the given patterns (if any) and runs the initial setup (once)."
     printf "  %s\t%s\t%b\n" "-u" "update" "Performs a self update if necessary."
 }
 
@@ -204,11 +210,22 @@ kscfg() {
             done
             ;;
         "-s" | "setup")
+            shift
+            if [ "${#}" -gt 0 ]; then
+                kscfg enable "$@"
+            fi
+
             _kscfg_load_all
-            if [ "${KSCFG_DEBUG}" ]; then
+            if [ "${KSCFG_DEBUG}" = 1 ]; then
                 _kscfg_dependency_print
             fi
             _kscfg_dependency_check
+
+            # Shell specific options, prompt and bindings
+            if [ -f "${_KSCFG_MODULE_DIR}/rc/${_KSCFG_SHELL}.sh" ]; then
+                # shellcheck source=/dev/null
+                . "${_KSCFG_MODULE_DIR}/rc/${_KSCFG_SHELL}.sh"
+            fi
             _kscfg_autostart_run
             export _KSCFG_LOADED=1
             ;;
