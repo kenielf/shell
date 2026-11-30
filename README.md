@@ -11,16 +11,14 @@ This allows me to reuse core functions when needed, whilst also keeping the
 flexibility to add or remove modules as I like.
 
 ### Options
-Set any of these before sourcing `config/init` to change the defaults:
- - `KSCFG_DEBUG=1`: print debug messages
- - `KSCFG_BINDINGS=0`: disable keybindings
- - `KSCFG_SHELL_OPTIONS=0`: don't append to the history file (`histappend`)
+Export before sourcing `config/init`:
+ - `KSCFG_DEBUG=1`: debug messages
+ - `KSCFG_BINDINGS=0`: no keybindings
+ - `KSCFG_SHELL_OPTIONS=0`: no `histappend`
 
 ### Modules and Opt-ins
-Every module is listed with a short description in [`docs/`](/docs/README.md),
-and the larger ones have their own page. `core/*` is always loaded; anything
-else, including the `opt-in/*` modules, is loaded by passing it to
-`kscfg setup`:
+Listed in [`docs/`](/docs/README.md). `core/*` is always loaded, the rest is
+passed to `kscfg setup`:
 ```bash
 kscfg setup "extra/*" "opt-in/prompt" "opt-in/no-freeze"
 ```
