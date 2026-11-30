@@ -10,7 +10,7 @@ _kscfg_dependency_add "ffmpeg"
 #
 # 1: https://ffmpeg.org/nut.html
 
-if [ "${_SHELL_DEBUG}" = 1 ]; then
+if [ "${KSCFG_DEBUG}" = 1 ]; then
     _KSCFG_MPIPELINE_ARGS="-hide_banner -loglevel info"
 else
     _KSCFG_MPIPELINE_ARGS="-hide_banner -loglevel error"
@@ -100,19 +100,19 @@ mcomp() {
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
       -i pipe:0 -map 0:v? -map 0:a? -c:a copy \
-      -crf "${CRF}" \
+      -c:v libx264 -crf "${CRF}" \
       -f nut pipe:1
 }
 
 mresize() {
     # NOTE: Resizes the video stream to the specified width and height (WxH)
-    # using FFmpeg's scale filter. Either dimension can be set to -1 to
-    # automatically preserve the input aspect ratio.
+    # using FFmpeg's scale filter. Either dimension can be set to -2 to
+    # preserve the input aspect ratio.
     local SIZE="${1:?Usage: mresize WxH}"
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
       -i pipe:0 -map 0:v? -map 0:a? -c:a copy \
-      -vf "scale=${SIZE/:/x}" \
+      -c:v libx264 -vf "scale=$(printf -- '%s' "${SIZE}" | tr 'x' ':')" \
       -f nut pipe:1
 }
 
