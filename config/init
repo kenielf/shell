@@ -145,12 +145,12 @@ _kscfg_load_module() {
     if [ -f "${1}" ]; then
         module="${1##"${_KSCFG_MODULE_DIR}/"}"  # trim path prefix
         module="${module%%.sh}"  # Trim extension suffix
-        _debug "kscfg: module is '${module}'"
+        #_debug "kscfg: module is '${module}'"
 
         # Since expr is limited in terms of pattern matching, the pattern is 
         # checked iteratively from a space separated string
         for pattern in ${_KSCFG_MODULE_PATTERNS}; do
-            _debug "kscfg: pattern to check is '${pattern}'"
+            #_debug "kscfg: pattern to check is '${pattern}'"
             # shellcheck disable=SC2254
             case $module in
                 $pattern)
