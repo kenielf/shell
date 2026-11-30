@@ -32,7 +32,7 @@ _kscfg_dependency_check() {
     fi
 }
 
-## Prints all dependencies (used for debugging)
+## Prints all dependencies
 _kscfg_dependency_print() {
     _max_size="$((COLUMNS - 22))" # $COLUMNS - '[INFO] dependencies: '
     sorted="$(echo "${_KSCFG_SHELL_DEPENDENCIES}" | tr ' ' '\n' | sort | uniq)"

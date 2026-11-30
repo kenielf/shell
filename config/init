@@ -216,9 +216,7 @@ kscfg() {
             fi
 
             _kscfg_load_all
-            if [ "${KSCFG_DEBUG}" = 1 ]; then
-                _kscfg_dependency_print
-            fi
+            _kscfg_dependency_print
             _kscfg_dependency_check
             _kscfg_autostart_run
             export _KSCFG_LOADED=1
