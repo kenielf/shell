@@ -14,7 +14,7 @@ of checking it out in place.
 | `g c <url> [dir]`     | Clone as a bare repo + worktree layout, `cd` into it        |
 | `g c -c <args...>`    | Plain `git clone <args...>`                                 |
 | `g ci [-f] [-c]`      | Pick a branch with fzf and `cd` to its worktree             |
-| `g a [paths...]`      | Stage changes (untracked whole, tracked hunk by hunk)       |
+| `g a [paths...]`      | Stage changes (untracked after y/N, tracked hunk by hunk)   |
 | `g cm <msg>`          | Signed commit (`git commit -S -m`)                          |
 | `g cm [-h <hint>]... [-t <ticket>]` | Signed commit drafted by `gmsg` (if installed), opened in the editor for review; plain `git commit -S` without gmsg. The ticket (`Refs:` footer + its earlier commits as context) comes from `-t`, then `$FORCE_ID`, then a `PROJ-123` key in the branch name; `-t ''` disables it |
 | `g s`                 | `git status`                                                |
@@ -89,8 +89,8 @@ usual `origin/*` tracking), then `g pu` sets the branch's upstream.
 ### `g a`
 - No arguments means the current directory; arguments are any git pathspec
   (files, directories, globs).
-- Untracked files are added whole. Modifications, deletions and mode changes
-  go through a single `git add --patch` session.
+- Untracked files are added whole after a y/N prompt each. Modifications,
+  deletions and mode changes go through a single `git add --patch` session.
 - Errors out on paths matching no files (typos, ignored files).
 
 ### `g wr`

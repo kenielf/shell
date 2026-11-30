@@ -79,7 +79,7 @@ git-change-key() {
             "${index}" "${description}" "${author}" "${email}" "${fingerprint}"
         index=$((index + 1))
     done
-    count="$((index + 1))"
+    count="$(printf -- '%s\n' "${keys}" | grep -c .)"
 
     # Parse the user input
     while true; do
@@ -496,7 +496,8 @@ EOF
     return "${_g_status}"
 }
 
-## Stage changes: untracked files whole, tracked changes interactively
+## Stage changes: untracked files whole (after confirming), tracked changes
+## interactively
 ## _kscfg_gadd [pathspec...]  (defaults to the current directory)
 _kscfg_gadd() {
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
@@ -514,9 +515,15 @@ _kscfg_gadd() {
         fi
     done
 
-    # Untracked files have no hunks to choose from, add them as a whole
-    git ls-files -z --others --exclude-standard -- "${@}" | \
-        xargs -0 -r git add --
+    # Untracked files have no hunks to choose from, confirm and add them whole
+    while IFS= read -r _g_file <&3; do
+        [ -n "${_g_file}" ] || continue
+        if _confirm "Add untracked '${_g_file}'?"; then
+            git add -- "${_g_file}"
+        fi
+    done 3<<EOF
+$(git -c core.quotePath=false ls-files --others --exclude-standard -- "${@}")
+EOF
 
     # Tracked changes (modifications, deletions, modes) are picked hunk by hunk
     if ! git diff --quiet -- "${@}"; then
