@@ -35,7 +35,7 @@ _kscfg_dependency_check() {
 ## Prints all dependencies
 _kscfg_dependency_print() {
     _max_size="$((COLUMNS - 22))" # $COLUMNS - '[INFO] dependencies: '
-    sorted="$(echo "${_KSCFG_SHELL_DEPENDENCIES}" | tr ' ' '\n' | sort | uniq)"
+    sorted="$(set -f; printf -- '%s\n' ${_KSCFG_SHELL_DEPENDENCIES} | sort)"
 
     unset deps
     for dep in ${sorted}; do
