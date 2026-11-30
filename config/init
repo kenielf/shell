@@ -241,7 +241,7 @@ kscfg() {
                 new="$(_kscfg_git rev-parse --short=8 HEAD)"
 
                 _success "Updated ${old}..${new}:"
-                _kscfg_git log --reverse --format='  %h %s' "${old}..${new}"
+                _kscfg_git --no-pager log --reverse --format='  %h %s' "${old}..${new}"
             fi
 
             _kscfg_reload
