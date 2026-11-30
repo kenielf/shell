@@ -213,9 +213,17 @@ _kscfg_gclone() {
     git -C "${_g_dir}" branch -q --set-upstream-to="origin/${_g_default}" \
         "${_g_default}" 2>/dev/null
 
+    # Empty repositories have no commits yet, so the worktree starts as an orphan
+    if git -C "${_g_dir}" rev-parse --verify --quiet \
+        "refs/heads/${_g_default}" >/dev/null; then
+        set -- "${_g_default}"
+    else
+        set -- --orphan -b "${_g_default}"
+    fi
+
     _g_path="${_g_dir}/$(printf -- "%s" "${_g_default}" | tr '/' '-')"
-    if git -C "${_g_dir}" worktree add "${_g_path##"${_g_dir}/"}" \
-        "${_g_default}" >/dev/null 2>&1; then
+    if git -C "${_g_dir}" worktree add "${@}" "${_g_path##"${_g_dir}/"}" \
+        >/dev/null 2>&1; then
         cd "${_g_path}" || return 1
     else
         _warn "git: could not create a worktree for '${_g_default}'"
