@@ -35,6 +35,7 @@ _kscfg_dependency_check() {
 ## Prints all dependencies
 _kscfg_dependency_print() {
     _max_size="$((COLUMNS - 22))" # $COLUMNS - '[INFO] dependencies: '
+    # shellcheck disable=SC2086
     sorted="$(set -f; printf -- '%s\n' ${_KSCFG_SHELL_DEPENDENCIES} | sort)"
 
     unset deps

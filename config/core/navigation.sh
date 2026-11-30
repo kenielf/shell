@@ -25,14 +25,15 @@ mkcd() {
 ## Listing
 _DEFAULT_THEME="catppuccin-mocha"
 if command -v eza >/dev/null 2>&1; then
-    # Generate the theme once and cache it (delete the cache to regenerate)
+    # Generate the theme once and cache it (delete the cache to regenerate),
+    # replacing any LS_COLORS set before (e.g. by the system's dircolors)
     _LS_COLORS_CACHE="${XDG_CACHE_HOME:-${HOME}/.cache}/kscfg/ls-colors-${_DEFAULT_THEME}"
-    if [ -z "${LS_COLORS}" ] && command -v vivid >/dev/null 2>&1; then
-        if [ ! -s "${_LS_COLORS_CACHE}" ]; then
-            _debug "navigation: generating theme"
-            mkdir -p "${_LS_COLORS_CACHE%/*}" &&
-                vivid generate "${_DEFAULT_THEME}" > "${_LS_COLORS_CACHE}"
-        fi
+    if [ ! -s "${_LS_COLORS_CACHE}" ] && command -v vivid >/dev/null 2>&1; then
+        _debug "navigation: generating theme"
+        mkdir -p "${_LS_COLORS_CACHE%/*}" &&
+            vivid generate "${_DEFAULT_THEME}" > "${_LS_COLORS_CACHE}"
+    fi
+    if [ -s "${_LS_COLORS_CACHE}" ]; then
         read -r LS_COLORS < "${_LS_COLORS_CACHE}"
         export LS_COLORS
     fi
