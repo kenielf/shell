@@ -1,4 +1,4 @@
-# shellcheck shell=bash
+# shellcheck shell=sh
 _kscfg_dependency_add "python3"
 
 ## Python virtual environments
@@ -12,7 +12,7 @@ pyenv() {
 
     # Source it if it already exists
     if [ -d "${_env_dir}" ]; then
-        source "${_env_dir}/bin/activate"
+        . "${_env_dir}/bin/activate"
         _info "python: sourced environment (${_env_dir})"
         return
     fi

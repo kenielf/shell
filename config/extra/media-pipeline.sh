@@ -1,4 +1,4 @@
-# shellcheck shell=bash
+# shellcheck shell=sh
 _kscfg_dependency_add "ffmpeg"
 
 # NOTE: The goal of these functions is to create a media-processing pipeline
@@ -24,42 +24,40 @@ mread () {
 
 mfmt () {
     # FIXME: Removes metadata - might be nice to see this again later
-    local extra
-    local format="${1}"
-    case "${format}" in
-        mp3) extra="-map 0:a:0 -vn -c:a libmp3lame" ;;
-        mp4) extra="-map 0 -c copy -movflags +frag_keyframe+empty_moov" ;;
-        mkv) format="matroska"; extra="-map 0 -c copy" ;;
-        *) extra="-map 0 -c copy" ;;
+    _mp_format="${1}"
+    case "${_mp_format}" in
+        mp3) _mp_extra="-map 0:a:0 -vn -c:a libmp3lame" ;;
+        mp4) _mp_extra="-map 0 -c copy -movflags +frag_keyframe+empty_moov" ;;
+        mkv) _mp_format="matroska"; _mp_extra="-map 0 -c copy" ;;
+        *) _mp_extra="-map 0 -c copy" ;;
     esac
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
-        -i pipe:0 -map_metadata -1 ${extra} \
-        -f ${format} pipe:1
+        -i pipe:0 -map_metadata -1 ${_mp_extra} \
+        -f ${_mp_format} pipe:1
 }
 
 mcut() {
     # NOTE: Buffers the entire incoming NUT stream before trimming it.
     # SS defines the starting timestamp, while TO defines the ending timestamp.
-    local SS="${1:-00:00:00}"
-    local TO="${2:-00:00:00}"
-    local INPUT
-    INPUT="$(mktemp)" || return 1
+    _mp_ss="${1:-00:00:00}"
+    _mp_to="${2:-00:00:00}"
+    _mp_input="$(mktemp)" || return 1
 
-    cat > "${INPUT}" || {
-        rm -f "${INPUT}"
+    cat > "${_mp_input}" || {
+        rm -f "${_mp_input}"
         return 1
     }
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
-        -i "${INPUT}" \
-        -ss "${SS}" -to "${TO}" \
+        -i "${_mp_input}" \
+        -ss "${_mp_ss}" -to "${_mp_to}" \
         -map 0 -c copy \
         -f nut pipe:1
 
-    local STATUS=$?
-    rm -f "${INPUT}"
-    return "${STATUS}"
+    _mp_status=$?
+    rm -f "${_mp_input}"
+    return "${_mp_status}"
 }
 
 mmangle () {
@@ -82,13 +80,13 @@ mnorm() {
     # how much variation in loudness is preserved throughout the audio.
     # Video streams are copied unchanged, while audio is converted to PCM
     # for further processing within the pipeline.
-    local I="${1:--16}"
-    local TP="${2:--1.5}"
-    local LRA="${3:-11}"
+    _mp_i="${1:--16}"
+    _mp_tp="${2:--1.5}"
+    _mp_lra="${3:-11}"
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
       -i pipe:0 -map 0:v? -map 0:a? -c:v copy \
-      -af "loudnorm=I=${I}:TP=${TP}:LRA=${LRA}" -c:a pcm_s16le \
+      -af "loudnorm=I=${_mp_i}:TP=${_mp_tp}:LRA=${_mp_lra}" -c:a pcm_s16le \
       -f nut pipe:1
 }
 
@@ -97,11 +95,11 @@ mcomp() {
     # to control the quality-to-file-size trade-off. Lower CRF values produce
     # higher visual quality and larger files, while higher values produce
     # smaller files at the expense of quality.
-    local CRF="${1:-23}"
+    _mp_crf="${1:-23}"
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
       -i pipe:0 -map 0:v? -map 0:a? -c:a copy \
-      -c:v libx264 -crf "${CRF}" \
+      -c:v libx264 -crf "${_mp_crf}" \
       -f nut pipe:1
 }
 
@@ -109,11 +107,11 @@ mresize() {
     # NOTE: Resizes the video stream to the specified width and height (WxH)
     # using FFmpeg's scale filter. Either dimension can be set to -2 to
     # preserve the input aspect ratio.
-    local SIZE="${1:?Usage: mresize WxH}"
+    _mp_size="${1:?Usage: mresize WxH}"
 
     ffmpeg ${_KSCFG_MPIPELINE_ARGS} \
       -i pipe:0 -map 0:v? -map 0:a? -c:a copy \
-      -c:v libx264 -vf "scale=$(printf -- '%s' "${SIZE}" | tr 'x' ':')" \
+      -c:v libx264 -vf "scale=$(printf -- '%s' "${_mp_size}" | tr 'x' ':')" \
       -f nut pipe:1
 }
 
