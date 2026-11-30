@@ -56,7 +56,7 @@ _video_get_frame_count() {
 }
 
 ## Extracts the frames of a video into a special directory
-extract-frames() {
+_kscfg_extract_frames() {
     if [ -z "${1}" ]; then
         _error "videos: missing video file"
     fi
@@ -82,3 +82,4 @@ extract-frames() {
     # Finally, extract all the frames
     ffmpeg -i "${1}" "${frames_dir}/frame-%0${pad}d.png"
 }
+alias extract-frames="_kscfg_extract_frames"

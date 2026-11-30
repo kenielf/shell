@@ -38,7 +38,9 @@ fi
 
 ## Visualization
 _TREE_IGNORE='.git|.env|.venv|.idea|.vscode|__pycache__'
+# shellcheck disable=SC2139  # expand _TREE_IGNORE when defined
 alias stree="tree -CFI '${_TREE_IGNORE}' --dirsfirst"
+# shellcheck disable=SC2139
 alias astree="tree -aCFI '${_TREE_IGNORE}' --dirsfirst"
 
 ## Load zoxide (with automatic shell resolution)

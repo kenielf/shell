@@ -159,6 +159,7 @@ _kscfg_load_module() {
 
                     _KSCFG_MODULES_LOADED="$(_append "${_KSCFG_MODULES_LOADED}" "${module}")"
                     _debug "kscfg: module '${module}' loaded."
+                    break
                     ;;
             esac
         done

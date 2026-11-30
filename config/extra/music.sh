@@ -1,12 +1,12 @@
 # shellcheck shell=sh
-_kscfg_dependency_add "yt-dlp"
+_kscfg_dependency_add "yt-dlp aria2c"
 
 export _ARIA2C_ARGS="--file-allocation=falloc"
 
 ## Downloads a video at its highest found resolution
 dlmp3() {
     if [ -z "${1}" ]; then
-        _error "videos: missing download url"
+        _error "music: missing download url"
         return 1
     fi
 

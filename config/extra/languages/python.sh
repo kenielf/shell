@@ -12,6 +12,7 @@ pyenv() {
 
     # Source it if it already exists
     if [ -d "${_env_dir}" ]; then
+        # shellcheck disable=SC1091
         . "${_env_dir}/bin/activate"
         _info "python: sourced environment (${_env_dir})"
         return
@@ -20,6 +21,7 @@ pyenv() {
     # Otherwise, create it and source it
     _debug "python: creating environment"
     python3 -m venv "${_env_dir}"
+    # shellcheck disable=SC1091
     . "${_env_dir}/bin/activate"
 
     if [ -f "./requirements.txt" ]; then

@@ -1,4 +1,5 @@
 # shellcheck shell=sh
+# shellcheck disable=SC2086  # ffmpeg arguments are meant to be split
 _kscfg_dependency_add "ffmpeg"
 
 # NOTE: The goal of these functions is to create a media-processing pipeline

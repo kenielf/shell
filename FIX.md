@@ -10,11 +10,11 @@
  - [ ] `mmangle` (`extra/media-pipeline`) encodes audio as vorbis (no `-c:a aac`)
 
 ## Minor
- - [ ] `extra/music`: missing `aria2c` dependency, errors say `videos:`
+ - [x] `extra/music`: missing `aria2c` dependency, errors say `videos:`
  - [x] `extra/*`: missing `# shellcheck shell=` headers
- - [ ] shellcheck: `disable` comments for intentional warnings (media-pipeline
+ - [x] shellcheck: `disable` comments for intentional warnings (media-pipeline
        SC2086, navigation SC2139, ssh SC2046, python SC1091)
- - [ ] shellcheck: `git-change-key`, `extract-frames` aren't POSIX function names
+ - [x] shellcheck: `git-change-key`, `extract-frames` aren't POSIX function names
  - [x] `extra/media-pipeline`: `local` isn't POSIX
  - [x] `extra/languages/python`: `source` should be `.`
- - [ ] Modules matching more than one pattern are sourced more than once
+ - [x] Modules matching more than one pattern are sourced more than once

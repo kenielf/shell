@@ -58,7 +58,7 @@ _git_check_name_for_key() {
 }
 
 ## Change git signing key interactively
-git-change-key() {
+_kscfg_git_change_key() {
     # Make sure user is inside of a git repository
     if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
         _error "git: not a repository"
@@ -118,6 +118,7 @@ git-change-key() {
         fi
     done
 }
+alias git-change-key="_kscfg_git_change_key"
 
 _git_log_remote() {
     if [ ! -d "./.git" ]; then

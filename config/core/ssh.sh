@@ -3,6 +3,7 @@ _kscfg_dependency_add "ssh"
 
 _ssh_eval_agent() {
     if [ ! -S "${HOME}/.ssh/ssh_auth_sock" ]; then
+        # shellcheck disable=SC2046
         eval $(ssh-agent) >/dev/null
         ln -sf "${SSH_AUTH_SOCK}" ~/.ssh/ssh_auth_sock
     fi
