@@ -157,7 +157,7 @@ _kscfg_load_module() {
                     # shellcheck source=/dev/null
                     . "${1}"
 
-                    _KSCFG_MODULES_LOADED="$(_append "${_KSCFG_MODULES_LOADED}" "${module}")"
+                    _KSCFG_MODULES_LOADED="${_KSCFG_MODULES_LOADED:+${_KSCFG_MODULES_LOADED} }${module}"
                     _debug "kscfg: module '${module}' loaded."
                     break
                     ;;
@@ -205,9 +205,7 @@ kscfg() {
             fi
 
             for arg in "$@"; do
-                _KSCFG_MODULE_PATTERNS="$(
-                    _append "${_KSCFG_MODULE_PATTERNS}" "${arg}"
-                )"
+                _KSCFG_MODULE_PATTERNS="${_KSCFG_MODULE_PATTERNS:+${_KSCFG_MODULE_PATTERNS} }${arg}"
                 _debug "kscfg: pattern = '${_KSCFG_MODULE_PATTERNS}'"
             done
             ;;

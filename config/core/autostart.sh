@@ -6,7 +6,7 @@ _kscfg_autostart_add() {
     if [ -z "${1}" ]; then
         _error "autostart: command to be autostarted is missing"
     fi
-    _KSCFG_AUTOSTART_COMMANDS="$(_append "${_KSCFG_AUTOSTART_COMMANDS}" "${1}")"
+    _KSCFG_AUTOSTART_COMMANDS="${_KSCFG_AUTOSTART_COMMANDS:+${_KSCFG_AUTOSTART_COMMANDS} }${1}"
 }
 
 ## Run all commands in autostart
