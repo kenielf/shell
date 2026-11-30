@@ -11,9 +11,9 @@ _git_parse_branch() {
 }
 
 _git_parse_name() {
-    if [ -d "./.git" ]; then
-        name="$(git config --list | tac | grep -m1 -Po '^user\.name=\K.*')"
-        email="$(git config --list | tac | grep -m1 -Po '^user\.email=\K.*')"
+    if [ -e "./.git" ]; then
+        name="$(git config --get user.name)"
+        email="$(git config --get user.email)"
         if [ -n "${name}" ] && [ -n "${email}" ]; then
             printf -- "%s (%s)\n" "${name}" "${email}"
         fi
