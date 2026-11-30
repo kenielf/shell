@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 _kscfg_dependency_add "python3"
 
 ## Python virtual environments

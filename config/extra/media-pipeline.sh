@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 _kscfg_dependency_add "ffmpeg"
 
 # NOTE: The goal of these functions is to create a media-processing pipeline

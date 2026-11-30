@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 _kscfg_dependency_add "ffmpeg yt-dlp aria2c mediainfo"
 
 export _ARIA2C_ARGS="--file-allocation=falloc"

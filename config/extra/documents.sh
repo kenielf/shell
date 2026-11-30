@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 _kscfg_dependency_add "gs"
 
 ## Compress a pdf to a specific level

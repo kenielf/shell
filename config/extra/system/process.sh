@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 _kscfg_dependency_add "killall ps tail sed cut fzf"
 
 alias ka="killall"

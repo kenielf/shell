@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 _kscfg_dependency_add "nvim sudo"
 
 ## Automatically escalate privileges when editing files

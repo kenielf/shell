@@ -1,3 +1,4 @@
+# shellcheck shell=sh
 ## Creates the folder and add it to path if needed
 _kscfg_path_add() {
     if [ -z "${1}" ]; then
