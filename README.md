@@ -1,7 +1,8 @@
 # Custom Modular Shell Configuration
 ![Shell Startup](/assets/showcase.png)
 
-## How it works
+## Documentation
+### How it works
 This configuration uses the concept of modules to dynamically load components 
 that I use in my daily life, whilst checking for dependencies and having 
 support for autostarting custom functions automatically.
@@ -9,10 +10,22 @@ support for autostarting custom functions automatically.
 This allows me to reuse core functions when needed, whilst also keeping the
 flexibility to add or remove modules as I like.
 
-## Documentation
-Module documentation lives in [`docs/`](/docs/README.md).
+### Options
+Set any of these before sourcing `config/init` to change the defaults:
+ - `KSCFG_DEBUG=1`: print debug messages
+ - `KSCFG_BINDINGS=0`: disable keybindings
+ - `KSCFG_SHELL_OPTIONS=0`: don't append to the history file (`histappend`)
 
-## Creating your own modules
+### Modules and Opt-ins
+Every module is listed with a short description in [`docs/`](/docs/README.md),
+and the larger ones have their own page. `core/*` is always loaded; anything
+else, including the `opt-in/*` modules, is loaded by passing it to
+`kscfg setup`:
+```bash
+kscfg setup "extra/*" "opt-in/prompt" "opt-in/no-freeze"
+```
+
+### Creating your own modules
 You can add your own custom modules by creating a `.sh` file (POSIX syntax is 
 strongly recommended) and following these rules:
  1. Custom internal shell functions must start with an underscore (`_`);
@@ -28,16 +41,13 @@ strongly recommended) and following these rules:
 ## Installation
 Add this to your `~/.bashrc` (it clones the repository on first run):
 ```bash
-[[ $- != *i* ]] && return
 export KSCFG_DIR="${HOME}/.local/share/kenielf/shell"
-[ -d "${KSCFG_DIR}" ] || git clone -q --depth 1 -b bootstrap https://github.com/kenielf/shell "${KSCFG_DIR}"
+[ -d "${KSCFG_DIR}" ] || git clone -q --depth 1 https://github.com/kenielf/shell "${KSCFG_DIR}"
 . "${KSCFG_DIR}/config/init" && kscfg setup "extra/*"
 ```
 > [!NOTE]
-> `KSCFG_DEBUG=1` enables debug messages, `KSCFG_BINDINGS=0` disables
-> keybindings and `KSCFG_SHELL_OPTIONS=0` disables the shell options set in
-> `core/history` (`histappend`, `checkwinsize`, no bell, no C-s freezing);
-> export them before sourcing `config/init`.
+> To uninstall you simply need to remove the bootstrap snippet and the
+> directory cloned to `${KSCFG_DIR}`
 
 ## License
 This project is [MIT licensed](/LICENSE) and forking is **strongly** encouraged.

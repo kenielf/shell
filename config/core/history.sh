@@ -6,14 +6,11 @@ export HISTCONTROL=ignores
 export HISTSIZE=-1
 export HISTFILESIZE=-1
 
-## Shell options (disable with KSCFG_SHELL_OPTIONS=0)
-if [ "${KSCFG_SHELL_OPTIONS}" = 1 ]; then
-    if [ "${_KSCFG_SHELL}" = "bash" ]; then
-        # shellcheck disable=SC3044
-        shopt -s histappend checkwinsize  # Append history, track LINES/COLUMNS
-        bind 'set bell-style none'  # Disable bell
-    fi
-    [ -t 0 ] && stty -ixon  # Disable freezing (C-s/C-q flow control)
+## Append to the history file instead of overwriting it
+## (disable with KSCFG_SHELL_OPTIONS=0)
+if [ "${KSCFG_SHELL_OPTIONS}" = 1 ] && [ "${_KSCFG_SHELL}" = "bash" ]; then
+    # shellcheck disable=SC3044
+    shopt -s histappend
 fi
 
 _kscfg_dependency_add "fzf"
