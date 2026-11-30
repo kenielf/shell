@@ -7,13 +7,23 @@ GIT_EXTENSION_FILE="${HOME}/.config/git-extras.config"
 
 ## Show the current git branch or nothing
 _git_parse_branch() {
-     git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/  (\1)/'
+    _g_head="$(git symbolic-ref --short -q HEAD 2>/dev/null)" ||
+        _g_head="$(git rev-parse --short HEAD 2>/dev/null)" || return 0
+    printf -- "  (%s)\n" "${_g_head}"
 }
 
 _git_parse_name() {
     if [ -e "./.git" ]; then
-        name="$(git config --get user.name)"
-        email="$(git config --get user.email)"
+        # One git call for both; later scopes override earlier ones
+        name=""; email=""
+        while read -r _g_key _g_value; do
+            case "${_g_key}" in
+                user.name) name="${_g_value}" ;;
+                user.email) email="${_g_value}" ;;
+            esac
+        done <<EOF
+$(git config --get-regexp '^user\.(name|email)$' 2>/dev/null)
+EOF
         if [ -n "${name}" ] && [ -n "${email}" ]; then
             printf -- "%s (%s)\n" "${name}" "${email}"
         fi

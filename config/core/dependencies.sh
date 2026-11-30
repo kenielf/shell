@@ -20,7 +20,7 @@ _kscfg_dependency_check() {
     missing_count=0
     for dep in ${_KSCFG_SHELL_DEPENDENCIES}; do
         # Check if the command exists on the system
-        if ! (command -v "${dep}" >/dev/null 2>&1); then
+        if ! command -v "${dep}" >/dev/null 2>&1; then
             missing="${missing:+${missing} }${dep}"
             missing_count=$((missing_count + 1))
         fi

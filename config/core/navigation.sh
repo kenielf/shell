@@ -25,10 +25,16 @@ mkcd() {
 ## Listing
 _DEFAULT_THEME="catppuccin-mocha"
 if command -v eza >/dev/null 2>&1; then
-    # Generate the theme when needed
-    if [ -z "${LS_COLORS}" ] && (command -v vivid >/dev/null 2>&1); then
-        _debug "navigation: generating theme"
-        export LS_COLORS="$(vivid generate "${_DEFAULT_THEME}")"
+    # Generate the theme once and cache it (delete the cache to regenerate)
+    _LS_COLORS_CACHE="${XDG_CACHE_HOME:-${HOME}/.cache}/kscfg/ls-colors-${_DEFAULT_THEME}"
+    if [ -z "${LS_COLORS}" ] && command -v vivid >/dev/null 2>&1; then
+        if [ ! -s "${_LS_COLORS_CACHE}" ]; then
+            _debug "navigation: generating theme"
+            mkdir -p "${_LS_COLORS_CACHE%/*}" &&
+                vivid generate "${_DEFAULT_THEME}" > "${_LS_COLORS_CACHE}"
+        fi
+        read -r LS_COLORS < "${_LS_COLORS_CACHE}"
+        export LS_COLORS
     fi
 
     alias l="eza"
@@ -44,9 +50,7 @@ alias stree="tree -CFI '${_TREE_IGNORE}' --dirsfirst"
 alias astree="tree -aCFI '${_TREE_IGNORE}' --dirsfirst"
 
 ## Load zoxide (with automatic shell resolution)
-eval "$(zoxide init "$(
-    echo "${SHELL}" | tr '[:upper:]' '[:lower:]' | awk -F '/' '{print $NF}'
-)")"
+eval "$(zoxide init "${_KSCFG_SHELL}")"
 if [ "${KSCFG_BINDINGS}" = 1 ] && [ "${_KSCFG_SHELL}" = "bash" ]; then
     bind "'\C-f':'zi\n'"
 fi

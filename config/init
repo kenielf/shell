@@ -110,7 +110,7 @@ export _KSCFG_BIND_PREFIX="\C-x"
 export _KSCFG_MODULE_DIR="${KSCFG_DIR}/config"
 export _KSCFG_MODULES_LOADED=""
 export _KSCFG_MODULE_PATTERNS="core/*"
-_KSCFG_SHELL="$(echo "${SHELL}" | awk -F '/' '{print $NF}')"
+_KSCFG_SHELL="${SHELL##*/}"
 export _KSCFG_SHELL
 
 ## Exports a function to be used externally

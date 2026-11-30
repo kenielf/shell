@@ -6,7 +6,19 @@ JOB_BLACKLIST="zoxide"
 
 ## Get the amount of jobs as a number (to be used in prompts)
 _jobs_parse_numbers() {
-    _jobs="$(jobs | grep -vP "${JOB_BLACKLIST}" | wc -l)"
+    _jobs=0
+    while IFS= read -r _job; do
+        [ -n "${_job}" ] || continue
+        _skip=0
+        _ifs="${IFS}"; IFS="|"
+        for _pattern in ${JOB_BLACKLIST}; do
+            case "${_job}" in *"${_pattern}"*) _skip=1 ;; esac
+        done
+        IFS="${_ifs}"
+        [ "${_skip}" = 1 ] || _jobs=$((_jobs + 1))
+    done <<EOF
+$(jobs)
+EOF
     if [ "${_jobs}" -ge 1 ]; then
         echo " (${_jobs})"
     else

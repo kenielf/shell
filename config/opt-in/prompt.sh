@@ -6,7 +6,7 @@ _kscfg_dependency_add "tput"
 
 ## Draws the right side of the prompt before PS1 is printed
 _prompt_prepare() {
-    columns="$(tput cols)"
+    columns="${COLUMNS:-$(tput cols)}"
     right_text="$(eval "echo \"${RPS1}\"")"
     right_text_length=${#right_text}
     printf '%*s%s\r' "$((columns - right_text_length))" '' "${right_text}"
