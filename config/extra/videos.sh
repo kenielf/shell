@@ -43,13 +43,14 @@ dlvid() {
         set -- "${@}" --cookies-from-browser "${_COOKIES_SOURCE}"
     fi
 
-    yt-dlp "${@}" "${url}"
+    yt-dlp "${@}"
 }
 
 ## Returns the amount of frames a video contains
 _video_get_frame_count() {
     if [ -z "${1}" ]; then
         _error "videos: missing video file"
+        return 1
     fi
 
     mediainfo --Inform="Video;%FrameCount%" "${1}"
@@ -59,20 +60,20 @@ _video_get_frame_count() {
 _kscfg_extract_frames() {
     if [ -z "${1}" ]; then
         _error "videos: missing video file"
+        return 1
     fi
 
     # Make sure that the video is in fact a video
-    if (echo "${1}" | tr '[:upper:]' '[:lower:]' | \
-        grep -Pv "\.(${_VIDEO_FORMAT_PATTERN})$" >/dev/null 2>&1
-    ); then
+    if ! (echo "${1}" | grep -Eiq "\.(${_VIDEO_FORMAT_PATTERN})$"); then
         _error "videos: not a valid video format to extract frames from"
+        return 1
     fi
 
     # Get the amount of frames (for 0 padding)
     pad="$(_video_get_frame_count "${1}" | tr -d '\n' | wc -c)"
 
     # Create the directory to hold the frames
-    frames_dir="$(echo "${1}" | sed -re "s/\.(${_VIDEO_FORMAT_PATTERN})//g")-frames"
+    frames_dir="${1%.*}-frames"
     echo "${frames_dir}"
     if [ ! -d "${frames_dir}" ]; then
         _debug "videos: creating '${frames_dir}/'"

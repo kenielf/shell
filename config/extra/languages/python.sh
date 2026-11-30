@@ -28,7 +28,7 @@ pyenv() {
         _info "python: installing environment dependencies"
         _cmd="uv"
         if ! (command -v "${_cmd}" >/dev/null 2>&1); then
-            _cmd "python3 -m"
+            _cmd="python3 -m"
         fi
         ${_cmd} pip install -r "./requirements.txt"
     fi

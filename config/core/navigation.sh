@@ -47,7 +47,9 @@ alias astree="tree -aCFI '${_TREE_IGNORE}' --dirsfirst"
 eval "$(zoxide init "$(
     echo "${SHELL}" | tr '[:upper:]' '[:lower:]' | awk -F '/' '{print $NF}'
 )")"
-bind "'\C-f':'zi\n'"
+if [ "${KSCFG_BINDINGS}" = 1 ] && [ "${_KSCFG_SHELL}" = "bash" ]; then
+    bind "'\C-f':'zi\n'"
+fi
 
 ## Path Aliases
 export APPDATA="${HOME}/.local/share"

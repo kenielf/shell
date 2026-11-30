@@ -1,13 +1,13 @@
 # Fixes
 ## Bugs
- - [ ] `_is_number` (`config/init`) always returns 0; uses `grep -P`
- - [ ] `_join` (`config/init`) only replaces the first space
- - [ ] `batinfo -l` (`extra/system/battery`) calls undefined `min`
- - [ ] `pyenv` (`extra/languages/python`): `_cmd "python3 -m"` should be `_cmd="python3 -m"`
- - [ ] `dlvid` (`extra/videos`) passes the url to yt-dlp twice
- - [ ] `extract-frames`, `_video_get_frame_count` (`extra/videos`) don't return on error
- - [ ] `C-f` (`core/navigation`) ignores `KSCFG_BINDINGS=0`
- - [ ] `mmangle` (`extra/media-pipeline`) encodes audio as vorbis (no `-c:a aac`)
+ - [x] `_is_number` (`config/init`) always returns 0; uses `grep -P`
+ - [x] `_join` (`config/init`) only replaces the first space
+ - [x] `batinfo -l` (`extra/system/battery`) calls undefined `min`
+ - [x] `pyenv` (`extra/languages/python`): `_cmd "python3 -m"` should be `_cmd="python3 -m"`
+ - [x] `dlvid` (`extra/videos`) passes the url to yt-dlp twice
+ - [x] `extract-frames`, `_video_get_frame_count` (`extra/videos`) don't return on error
+ - [x] `C-f` (`core/navigation`) ignores `KSCFG_BINDINGS=0`
+ - [x] `mmangle` (`extra/media-pipeline`) encodes audio as vorbis (no `-c:a aac`)
 
 ## Minor
  - [x] `extra/music`: missing `aria2c` dependency, errors say `videos:`

@@ -5,10 +5,9 @@ batinfo() {
     if [ "${1}" = "-l" ]; then
         while true; do
             info="$(upower -i "$(upower -e | grep 'BAT')")"
-            len="$(echo "${info}" | wc -l)"
 
             clear
-            echo "${info}" | head -n "$(min "${len}" "$((LINES - 1))")"
+            echo "${info}" | head -n "$((${LINES:-24} - 1))"
             sleep 1
         done
     else

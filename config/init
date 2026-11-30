@@ -42,7 +42,7 @@ _join() {
         return 1
     fi
 
-    echo "${1/ /, }"
+    printf -- '%s\n' "${1}" | sed 's/ /, /g'
 }
 
 ## Sorts and joins a space separated string with comas (for printing)
@@ -61,9 +61,9 @@ _is_number() {
         return 1
     fi
 
-    if ! (echo "${1}" | grep -P '^[0-9]+$' >/dev/null 2>&1); then
-        return 0
-    fi
+    case "${1}" in
+        *[!0-9]*) return 1 ;;
+    esac
 }
 
 # Logging Functions
