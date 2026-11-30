@@ -26,11 +26,15 @@ _git_register_name_for_key() {
         return 1
     fi
 
-    if (grep -P "^${1}" "${GIT_EXTENSION_FILE}" >/dev/null 2>&1); then
-        sed -i "s/^${1},.*/${1},${2}" "${GIT_EXTENSION_FILE}"
-    else
-        printf -- "%s,%s"  "${1}" "${2}" >> "${GIT_EXTENSION_FILE}"
-    fi
+    # Replace the key's line if registered, append it otherwise
+    _g_tmp="$(mktemp)" || return 1
+    awk -F ',' -v key="${1}" -v name="${2}" '
+        $1 == key { print key "," name; found = 1; next }
+        { print }
+        END { if (!found) print key "," name }
+    ' "${GIT_EXTENSION_FILE}" > "${_g_tmp}" 2>/dev/null &&
+        cat "${_g_tmp}" > "${GIT_EXTENSION_FILE}"
+    rm -f "${_g_tmp}"
 }
 
 _git_check_name_for_key() {
@@ -44,11 +48,12 @@ _git_check_name_for_key() {
         printf -- "# vi: ft=csv\n" > "${GIT_EXTENSION_FILE}"
     fi
 
-    result="$(grep -m1 -P "^${1}" "${GIT_EXTENSION_FILE}" 2>/dev/null)"
+    result="$(awk -F ',' -v key="${1}" \
+        '$1 == key { print $2; exit }' "${GIT_EXTENSION_FILE}" 2>/dev/null)"
     if [ -z "${result}" ]; then
         _debug "git: key not registered"
     else
-        echo "${result}" | awk -F ',' '{ print $2 }'
+        echo "${result}"
     fi
 }
 
@@ -75,7 +80,7 @@ git-change-key() {
         email="$(echo "${label}" | sed -e 's/.*<\(.*\)>/\1/')"
 
         # Print options and increment
-        printf -- "  \e[34m%2d)\e[00m %s\n      %s <%s>\n      %s\n" \
+        printf -- "  \033[34m%2d)\033[00m %s\n      %s <%s>\n      %s\n" \
             "${index}" "${description}" "${author}" "${email}" "${fingerprint}"
         index=$((index + 1))
     done
@@ -83,7 +88,7 @@ git-change-key() {
 
     # Parse the user input
     while true; do
-        printf -- "\r\e[K \e[34m>\e[00m "
+        printf -- "\r\033[K \033[34m>\033[00m "
         read -r choice
 
         if [ "${choice}" -ge 1 ] && [ "${choice}" -le "${count}" ]; then
@@ -478,7 +483,7 @@ _kscfg_gwc() {
 
     print "Worktrees whose branch is gone from the remote:"
     printf -- "%s\n" "${_g_list}" | while IFS="$(printf '\t')" read -r _g_b _g_p; do
-        printf -- "  \e[34m%s\e[00m  %s\n" "${_g_b}" "${_g_p}"
+        printf -- "  \033[34m%s\033[00m  %s\n" "${_g_b}" "${_g_p}"
     done
     [ "${_g_dry}" = true ] && return 0
     _confirm || return 0
@@ -604,7 +609,7 @@ _kscfg_ghelp() {
         if [ -z "${_g_cmd}" ]; then
             print ""  # Section separator
         else
-            printf -- "  \e[34m%-3s\e[00m %-22s %s\n" \
+            printf -- "  \033[34m%-3s\033[00m %-22s %s\n" \
                 "${_g_cmd}" "${_g_args}" "${_g_desc}"
         fi
     done <<EOF

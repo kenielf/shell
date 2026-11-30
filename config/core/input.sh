@@ -3,7 +3,7 @@
 _confirm() {
     _prompt_newline "${1:-Confirm?} (y/N)"
     read -r answer
-    if (echo "${answer}" | grep -P '^[\s]*[yY]' >/dev/null 2>&1); then
+    if (echo "${answer}" | grep -E '^[[:space:]]*[yY]' >/dev/null 2>&1); then
         return 0;
     fi
     return 1;
